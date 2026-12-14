@@ -7,7 +7,7 @@
 <meta name="description" content="Senior Full Stack Engineer building AI-powered applications with Node.js, TypeScript, React and Claude.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&family=Hanken+Grotesk:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@100..500&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
   :root {
     --bg: #F3F4F1;
@@ -17,44 +17,53 @@
     --copper: #C98A4B;
     --rule: #D9DDD8;
     --ease: cubic-bezier(.2, .7, .1, 1);
+    --font-heading: "Montserrat", system-ui, sans-serif;
+    --font-body: "Inter", system-ui, sans-serif;
   }
   * { box-sizing: border-box; margin: 0; }
   html { scroll-behavior: smooth; }
-  body { background: var(--bg); color: var(--ink); font: 400 17px/1.65 "Hanken Grotesk", system-ui, sans-serif; }
+  body { background: var(--bg); color: var(--ink); font: 400 16px/1.65 var(--font-body); }
   a { color: inherit; }
   :focus-visible { outline: 2px solid var(--green); outline-offset: 3px; border-radius: 2px; }
   .wrap { max-width: 1200px; margin: 0 auto; padding: 0 40px; }
-  .display { font-family: "Bricolage Grotesque", sans-serif; }
+  .display { font-family: var(--font-heading); }
 
   /* Nav */
   .progress { position: fixed; top: 0; left: 0; height: 2px; width: 100%; background: var(--green); transform-origin: 0 50%; transform: scaleX(0); z-index: 20; }
   nav { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--bg) 85%, transparent); backdrop-filter: blur(10px); }
   nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
-  nav .mark { font: 800 18px "Bricolage Grotesque"; text-decoration: none; }
+  nav .mark { font: 500 18px var(--font-heading); text-decoration: none; }
   nav ul { display: flex; gap: 32px; list-style: none; padding: 0; font-size: 15px; }
   nav ul a { text-decoration: none; color: var(--soft); transition: color .2s; }
   nav ul a:hover, nav ul a[aria-current="true"] { color: var(--ink); }
-  .cv { font-weight: 600; font-size: 15px; text-decoration: none; padding: 8px 16px; border-radius: 999px; background: var(--ink); color: var(--bg); transition: background .2s; }
+  .cv { font-weight: 500; font-size: 15px; text-decoration: none; padding: 8px 16px; border-radius: 999px; background: var(--ink); color: var(--bg); transition: background .2s; }
   .cv:hover { background: var(--green); }
+  .end { display: flex; align-items: center; gap: 24px; }
+  .lang { display: flex; align-items: center; gap: 4px; font-size: 14px; color: var(--rule); }
+  .lang button { font: inherit; font-weight: 500; background: none; border: 0; padding: 4px; color: var(--soft); cursor: pointer; transition: color .2s; }
+  .lang button:hover { color: var(--ink); }
+  .lang button[aria-pressed="true"] { color: var(--ink); text-decoration: underline; text-decoration-color: var(--copper); text-decoration-thickness: 2px; text-underline-offset: 6px; }
+  main { transition: opacity .18s ease; }
+  main.swap { opacity: 0; }
 
   /* Hero */
   .hero { padding: 96px 0 120px; display: grid; grid-template-columns: 1fr 260px; gap: 64px; align-items: end; }
   .where { color: var(--soft); font-size: 16px; margin-bottom: 20px; }
-  h1 { font-size: clamp(64px, 11vw, 168px); line-height: .88; letter-spacing: -0.045em; font-weight: 800; font-variation-settings: "wdth" 100; }
+  h1 { font-size: clamp(52px, 8.5vw, 128px); line-height: .92; letter-spacing: -0.04em; font-weight: 300; }
   h1 .ch { display: inline-block; animation: settle 1.1s var(--ease) both; }
   @keyframes settle {
-    from { opacity: 0; transform: translateY(.18em); font-variation-settings: "wdth" 75; font-weight: 200; }
-    to { opacity: 1; transform: none; font-variation-settings: "wdth" 100; font-weight: 800; }
+    from { opacity: 0; transform: translateY(.18em); font-weight: 100; }
+    to { opacity: 1; transform: none; font-weight: 300; }
   }
-  .role { font: 500 clamp(22px, 2.2vw, 30px)/1.25 "Bricolage Grotesque"; margin-top: 32px; }
-  .tech { color: var(--soft); margin-top: 6px; font-size: 18px; }
+  .role { font: 300 clamp(20px, 1.9vw, 26px)/1.3 var(--font-heading); margin-top: 32px; }
+  .tech { color: var(--soft); margin-top: 6px; font-size: 16px; }
   .portrait { position: relative; aspect-ratio: 4 / 5; overflow: hidden; border-radius: 32px; animation: unveil 1.2s .5s var(--ease) both; }
   .portrait img { width: 100%; height: 100%; object-fit: cover; display: block; filter: grayscale(.15); }
   @keyframes unveil { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0 0 0 0); } }
 
   .summary { display: grid; grid-template-columns: 260px 1fr; gap: 64px; padding: 0 0 120px; }
-  .summary h2, .sec-head h2 { font: 700 15px "Hanken Grotesk"; color: var(--soft); letter-spacing: .01em; }
-  .summary p { font-size: clamp(20px, 1.9vw, 26px); line-height: 1.5; max-width: 34em; }
+  .summary h2, .sec-head h2 { font: 500 15px var(--font-body); color: var(--soft); letter-spacing: .01em; }
+  .summary p { font-weight: 300; font-size: clamp(18px, 1.5vw, 21px); line-height: 1.5; max-width: 34em; }
   .summary p + p { margin-top: 1em; color: var(--soft); }
   .cert { margin-top: 28px; font-size: 16px; }
   .cert a { color: var(--green); }
@@ -63,28 +72,28 @@
   section { border-top: 1px solid var(--rule); }
   .exp { display: grid; grid-template-columns: 360px 1fr; gap: 64px; padding-block: 96px; }
   .exp-aside { position: sticky; top: 120px; align-self: start; }
-  .exp-aside h2 { font: 700 15px "Hanken Grotesk"; color: var(--soft); margin-bottom: 24px; }
+  .exp-aside h2 { font: 500 15px var(--font-body); color: var(--soft); margin-bottom: 24px; }
   .now { position: relative; min-height: 220px; }
   .now > div { position: absolute; inset: 0; opacity: 0; transform: translateY(12px); transition: opacity .45s var(--ease), transform .45s var(--ease); }
   .now > div.on { opacity: 1; transform: none; }
-  .now .co { font: 800 44px/1 "Bricolage Grotesque"; letter-spacing: -0.03em; }
+  .now .co { font: 300 34px/1.05 var(--font-heading); letter-spacing: -0.02em; }
   .now .meta { color: var(--soft); margin-top: 12px; }
   .now .sector { display: inline-block; margin-top: 16px; font-size: 14px; padding: 4px 12px; border: 1px solid var(--rule); border-radius: 999px; }
 
   .job { padding: 32px 0; border-bottom: 1px solid var(--rule); opacity: .38; transition: opacity .4s var(--ease); }
   .job.on { opacity: 1; }
   .job:first-child { padding-top: 0; }
-  .job h3 { font: 600 22px/1.3 "Bricolage Grotesque"; }
+  .job h3 { font: 300 20px/1.35 var(--font-heading); }
   .job h3 a { color: var(--green); text-decoration-thickness: 1px; text-underline-offset: 4px; }
   .job ul { margin-top: 14px; padding-left: 1.1em; }
   .job li + li { margin-top: 8px; }
   .job li::marker { color: var(--copper); }
-  .earlier li strong { font-weight: 600; }
+  .earlier li strong { font-weight: 500; }
 
   /* Career path gantt */
   .path { padding: 96px 0; }
   .sec-head { display: grid; grid-template-columns: 260px 1fr; gap: 64px; margin-bottom: 48px; }
-  .sec-head p { font-size: 20px; max-width: 36em; }
+  .sec-head p { font-size: 18px; max-width: 36em; }
   .gantt { --cols: 14; }
   .axis, .row { display: grid; grid-template-columns: 260px 1fr; gap: 24px; align-items: center; }
   .axis .ticks { position: relative; height: 22px; font-size: 13px; color: var(--soft); font-variant-numeric: tabular-nums; }
@@ -100,7 +109,7 @@
   .bar { position: absolute; top: 0; height: 100%; border-radius: 7px; background: var(--green); transform-origin: 0 50%; transform: scaleX(0); transition: transform 1s var(--ease); }
   .bar.pre { background: var(--copper); }
   .gantt.in .bar { transform: scaleX(1); }
-  .group { font-size: 13px; font-weight: 600; color: var(--soft); margin: 28px 0 6px 284px; }
+  .group { font-size: 13px; font-weight: 500; color: var(--soft); margin: 28px 0 6px 284px; }
   .track.thick { height: 22px; }
   .track.thick .bar { border-radius: 11px; }
   .bar.ai { background: var(--ink); }
@@ -111,20 +120,20 @@
   .skills { padding: 96px 0; }
   .skill { display: grid; grid-template-columns: 260px 1fr; gap: 64px; padding: 18px 0; border-top: 1px solid var(--rule); transition: background .25s; }
   .skill:hover { background: #ECEEEA; }
-  .skill h3 { font: 600 17px "Hanken Grotesk"; }
+  .skill h3 { font: 500 17px var(--font-body); }
   .skill p { color: var(--soft); }
   .skill:hover p { color: var(--ink); }
 
   .edu { display: grid; grid-template-columns: 260px 1fr 1fr; gap: 64px; padding: 64px 0; }
-  .edu h3 { font: 600 17px "Hanken Grotesk"; }
+  .edu h3 { font: 500 17px var(--font-body); }
   .edu p { color: var(--soft); }
 
   /* Contact */
   .contact { background: var(--ink); color: var(--bg); padding: 120px 0 64px; border: 0; }
-  .contact p { color: #A9B6AF; font-size: 18px; }
-  .mail { display: inline-block; margin-top: 16px; font: 700 clamp(26px, 3.4vw, 48px)/1.1 "Bricolage Grotesque"; letter-spacing: -0.035em; text-decoration: none; background: linear-gradient(var(--copper), var(--copper)) 0 100% / 0 3px no-repeat; transition: background-size .5s var(--ease); padding-bottom: 8px; }
+  .contact p { color: #A9B6AF; font-size: 16px; }
+  .mail { display: inline-block; margin-top: 16px; font: 300 clamp(20px, 2vw, 28px)/1.2 var(--font-heading); letter-spacing: -0.02em; text-decoration: none; background: linear-gradient(var(--copper), var(--copper)) 0 100% / 0 3px no-repeat; transition: background-size .5s var(--ease); padding-bottom: 8px; }
   .mail:hover, .mail:focus-visible { background-size: 100% 3px; }
-  .links { display: flex; gap: 32px; margin-top: 48px; font-size: 17px; }
+  .links { display: flex; gap: 32px; margin-top: 48px; font-size: 16px; }
   .links a { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: #C9D3CD; transition: color .2s; }
   .links a:hover { color: var(--copper); }
   .links svg { flex: none; transition: transform .25s var(--ease); }
@@ -158,12 +167,17 @@
   <div class="wrap">
     <a class="mark" href="#top">FC</a>
     <ul>
-      <li><a href="#experience">Experience</a></li>
-      <li><a href="#path">Path</a></li>
-      <li><a href="#skills">Skills</a></li>
-      <li><a href="#contact">Contact</a></li>
+      <li><a href="#experience" data-i18n="nav.exp">Experience</a></li>
+      <li><a href="#path" data-i18n="nav.path">Path</a></li>
+      <li><a href="#skills" data-i18n="nav.skills">Skills</a></li>
+      <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
     </ul>
-    <a class="cv" href="Federico_Cingolani_AI_Engineer.pdf" download>Download CV</a>
+    <div class="end">
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-lang="es" lang="es" aria-pressed="false">ES</button><span aria-hidden="true">/</span><button type="button" data-lang="en" lang="en" aria-pressed="true">EN</button>
+      </div>
+      <a class="cv" href="Federico_Cingolani_AI_Engineer.pdf" download data-i18n="nav.cv">Download CV</a>
+    </div>
   </div>
 </nav>
 
@@ -171,20 +185,20 @@
   <div class="wrap">
     <header class="hero">
       <div>
-        <p class="where">Mar del Plata, Argentina. Remote (LATAM / US / EU).</p>
+        <p class="where" data-i18n="hero.where">Mar del Plata, Argentina. Remote (LATAM / US / EU).</p>
         <h1 class="display" aria-label="Federico Cingolani"><span class="split" aria-hidden="true">Federico</span><br><span class="split" aria-hidden="true">Cingolani</span></h1>
-        <p class="role">Senior Full Stack Engineer, AI-Powered Applications</p>
+        <p class="role" data-i18n="hero.role">Senior Full Stack Engineer, AI-Powered Applications</p>
         <p class="tech">Node.js, TypeScript, React / Next.js, AWS, LLMs (Claude)</p>
       </div>
-      <figure class="portrait"><img src="profile.png" alt="Portrait of Federico Cingolani"></figure>
+      <figure class="portrait"><img id="portrait" src="profile.png" alt="Portrait of Federico Cingolani"></figure>
     </header>
 
     <div class="summary">
-      <h2>Summary</h2>
+      <h2 data-i18n="sum.h">Summary</h2>
       <div>
-        <p>Senior Full Stack Engineer with 10+ years in engineering, including 8+ years designing, building and operating production-grade web platforms across fintech, digital health, e-commerce and IoT. Deep expertise in Node.js, NestJS and TypeScript on the backend, React and Next.js on the frontend, and cloud-native, event-driven architectures on AWS.</p>
-        <p>Claude Certified Developer specializing in bringing LLM capabilities into production: agentic workflows with tool use, retrieval-augmented generation (RAG), Model Context Protocol (MCP) integrations and evaluation-driven quality control. Proven ownership of the full delivery lifecycle, from technical discovery and architecture to CI/CD, DevOps and production support, in fully distributed agile teams. Electronic Engineer, bringing a systems-level mindset and C1/C2 English.</p>
-        <p class="cert">Claude Certified Developer, Foundations. Anthropic, Sep 2026. <a href="https://www.credly.com/badges/25d86321-6024-4c5d-bb5a-e267b3361462">View credential</a></p>
+        <p data-i18n="sum.p1">Senior Full Stack Engineer with 10+ years in engineering, including 8+ years designing, building and operating production-grade web platforms across fintech, digital health, e-commerce and IoT. Deep expertise in Node.js, NestJS and TypeScript on the backend, React and Next.js on the frontend, and cloud-native, event-driven architectures on AWS.</p>
+        <p data-i18n="sum.p2">Claude Certified Developer specializing in bringing LLM capabilities into production: agentic workflows with tool use, retrieval-augmented generation (RAG), Model Context Protocol (MCP) integrations and evaluation-driven quality control. Proven ownership of the full delivery lifecycle, from technical discovery and architecture to CI/CD, DevOps and production support, in fully distributed agile teams. Electronic Engineer, bringing a systems-level mindset and C1/C2 English.</p>
+        <p class="cert" data-i18n="sum.cert">Claude Certified Developer, Foundations. Anthropic, Sep 2026. <a href="https://www.credly.com/badges/25d86321-6024-4c5d-bb5a-e267b3361462">View credential</a></p>
       </div>
     </div>
   </div>
@@ -192,23 +206,23 @@
   <section id="experience">
     <div class="wrap exp">
       <aside class="exp-aside">
-        <h2>Experience</h2>
+        <h2 data-i18n="exp.h">Experience</h2>
         <div class="now" aria-hidden="true"></div>
       </aside>
 
       <div class="jobs">
-        <article class="job" data-co="Independent" data-role="AI Engineer &amp; Senior Full Stack (Freelance)" data-when="Jan 2025 to present" data-sector="Remote">
-          <h3>AI Engineer &amp; Senior Full Stack (Freelance), Independent</h3>
-          <ul>
+        <article class="job" data-co="Independent" data-role="AI Engineer &amp; Senior Full Stack (Freelance)" data-when="Jan 2025 to present" data-sector="Remote" data-co-es="Independiente" data-when-es="Ene 2025 a la actualidad" data-sector-es="Remoto">
+          <h3 data-i18n="job1.h">AI Engineer &amp; Senior Full Stack (Freelance), Independent</h3>
+          <ul data-i18n="job1.ul">
             <li>Deliver end-to-end products for international clients: NestJS / TypeScript services, React / Next.js frontends deployed on Vercel, and AWS infrastructure, from technical discovery to production support.</li>
             <li>Build LLM-powered features with the Claude API for clients including <a href="https://www.patagonian.com">Patagonian</a>, a tech consultancy specialized in agentic AI and custom software: tool-calling agents, RAG over client documents and structured-output pipelines, with evaluation sets to measure quality before release.</li>
             <li>Advise clients on architecture, performance and cloud cost; introduce CI/CD and automated testing with Jest on projects that had none.</li>
           </ul>
         </article>
 
-        <article class="job" data-co="AEVA Health" data-role="Senior Full Stack Engineer (Freelance)" data-when="Jan 2025 to Jan 2026" data-sector="Digital health">
-          <h3>Senior Full Stack Engineer (Freelance), <a href="https://www.aevahealth.com">AEVA Health</a></h3>
-          <ul>
+        <article class="job" data-co="AEVA Health" data-role="Senior Full Stack Engineer (Freelance)" data-when="Jan 2025 to Jan 2026" data-sector="Digital health" data-when-es="Ene 2025 a ene 2026" data-sector-es="Salud digital">
+          <h3 data-i18n="job2.h">Senior Full Stack Engineer (Freelance), <a href="https://www.aevahealth.com">AEVA Health</a></h3>
+          <ul data-i18n="job2.ul">
             <li>Owned the full stack end to end: NestJS / TypeScript backend, React frontend deployed on Vercel, CI/CD pipelines and DevOps.</li>
             <li>Designed and built the retrieval-augmented generation (RAG) pipeline behind the platform's AI health chat: medical content ingestion, embeddings and vector search, grounded answers with source citations, and guardrails to keep responses within clinical scope.</li>
             <li>Built HIPAA-compliant REST and GraphQL APIs handling protected health information (PHI): encryption in transit and at rest, role-based access control, audit logging, and PHI minimization in LLM prompts.</li>
@@ -217,18 +231,18 @@
           </ul>
         </article>
 
-        <article class="job" data-co="Xepelin" data-role="Full Stack Engineer" data-when="Jul 2024 to Jan 2025" data-sector="Fintech">
-          <h3>Full Stack Engineer, <a href="https://xepelin.com">Xepelin</a></h3>
-          <ul>
+        <article class="job" data-co="Xepelin" data-role="Full Stack Engineer" data-when="Jul 2024 to Jan 2025" data-sector="Fintech" data-when-es="Jul 2024 a ene 2025">
+          <h3 data-i18n="job3.h">Full Stack Engineer, <a href="https://xepelin.com">Xepelin</a></h3>
+          <ul data-i18n="job3.ul">
             <li>Shipped full stack features with Node.js and React for a cloud-based B2B financial platform.</li>
             <li>Built backend services and RESTful APIs consumed by customer-facing web applications, covered with Jest unit and integration tests.</li>
             <li>Implemented CI/CD pipelines with Docker and Jenkins, improving code quality, maintainability and runtime performance.</li>
           </ul>
         </article>
 
-        <article class="job" data-co="AYI Group" data-role="Senior Full Stack Engineer" data-when="May 2023 to Jun 2024" data-sector="Consulting">
-          <h3>Senior Full Stack Engineer, <a href="https://ayi.group">AYI Group</a></h3>
-          <ul>
+        <article class="job" data-co="AYI Group" data-role="Senior Full Stack Engineer" data-when="May 2023 to Jun 2024" data-sector="Consulting" data-when-es="May 2023 a jun 2024" data-sector-es="Consultoría">
+          <h3 data-i18n="job4.h">Senior Full Stack Engineer, <a href="https://ayi.group">AYI Group</a></h3>
+          <ul data-i18n="job4.ul">
             <li>Designed and delivered solutions for multiple client companies, from requirements to production.</li>
             <li>Architected event-driven microservices on AWS (Lambda, SQS, SNS, S3) with NestJS and Express.</li>
             <li>Built React web applications and internal admin panels; automated CI/CD with Jest test suites to improve reliability and release speed.</li>
@@ -236,16 +250,16 @@
           </ul>
         </article>
 
-        <article class="job" data-co="Coderhouse" data-role="Backend Engineer (Contract)" data-when="Mar 2023 to Jul 2023" data-sector="EdTech">
-          <h3>Backend Engineer (Contract), Coderhouse</h3>
-          <ul>
+        <article class="job" data-co="Coderhouse" data-role="Backend Engineer (Contract)" data-when="Mar 2023 to Jul 2023" data-role-es="Backend Engineer (Contrato)" data-when-es="Mar 2023 a jul 2023" data-sector="EdTech">
+          <h3 data-i18n="job5.h">Backend Engineer (Contract), Coderhouse</h3>
+          <ul data-i18n="job5.ul">
             <li>Built REST APIs and AWS-integrated microservices (Lambda, SQS, SNS, S3) with Node.js and NestJS; stabilized legacy systems by fixing critical bugs and performance bottlenecks, adding Jest regression tests.</li>
           </ul>
         </article>
 
-        <article class="job earlier" data-co="Earlier" data-role="Pandodev, Outside The Cube, Homein" data-when="2020 to 2023" data-sector="Software">
-          <h3>Earlier experience</h3>
-          <ul>
+        <article class="job earlier" data-co="Earlier" data-role="Pandodev, Outside The Cube, Homein" data-when="2020 to 2023" data-co-es="Anterior" data-when-es="2020 a 2023" data-sector="Software">
+          <h3 data-i18n="job6.h">Earlier experience</h3>
+          <ul data-i18n="job6.ul">
             <li><strong>Senior Full Stack Engineer, Pandodev</strong> (Dec 2021 to Mar 2023): NestJS microservices and REST APIs, Next.js / React web apps on AWS, tested with Jest.</li>
             <li><strong>Backend Engineer, Outside The Cube</strong> (Mar 2020 to Dec 2021): Node.js / Express e-commerce APIs with Stripe payments over MySQL and MongoDB, tested with Jest.</li>
             <li><strong>Full Stack Developer (Freelance), Homein Think Smart</strong> (2020): IoT home automation with REST APIs, MQTT telemetry and Ionic mobile apps; Jest tests for the API layer.</li>
@@ -258,49 +272,49 @@
   <section id="path" class="path">
     <div class="wrap">
       <div class="sec-head">
-        <h2>Path</h2>
-        <p>10+ years in engineering: industrial automation, field engineering in oil &amp; gas, and production software since 2019. The stack below has been in production ever since it was adopted.</p>
+        <h2 data-i18n="path.h">Path</h2>
+        <p data-i18n="path.p">10+ years in engineering: industrial automation, field engineering in oil &amp; gas, and production software since 2019. The stack below has been in production ever since it was adopted.</p>
       </div>
 
-      <div class="gantt" role="img" aria-label="Career phases from 2013 to today: industrial automation 2013 to 2015, field engineering 2015 to 2020, software engineering 2019 to today. Stack in production: Node.js, TypeScript and Jest since 2020; NestJS, React, Next.js and AWS since late 2021; LLMs with Claude since 2025.">
+      <div class="gantt" id="gantt" role="img" aria-label="Career phases from 2013 to today: industrial automation 2013 to 2015, field engineering 2015 to 2020, software engineering 2019 to today. Stack in production: Node.js, TypeScript and Jest since 2020; NestJS, React, Next.js and AWS since late 2021; LLMs with Claude since 2025.">
         <div class="axis"><span></span><div class="ticks"></div></div>
 
-        <p class="group">Career</p>
-        <div class="row"><div class="name">Industrial automation<small>PLC / SCADA, FG Ingeniería</small></div><div class="track"><i class="bar pre" data-s="2013" data-e="2015"></i></div></div>
-        <div class="row"><div class="name">Field engineering<small>Oil &amp; gas, Halliburton</small></div><div class="track"><i class="bar pre" data-s="2015" data-e="2020"></i></div></div>
-        <div class="row"><div class="name">Software engineering<small>IoT, e-commerce, fintech, digital health</small></div><div class="track thick"><i class="bar" data-s="2019" data-e="2026.95"></i></div></div>
+        <p class="group" data-i18n="path.g1">Career</p>
+        <div class="row"><div class="name" data-i18n="path.r1">Industrial automation<small>PLC / SCADA, FG Ingeniería</small></div><div class="track"><i class="bar pre" data-s="2013" data-e="2015"></i></div></div>
+        <div class="row"><div class="name" data-i18n="path.r2">Field engineering<small>Oil &amp; gas, Halliburton</small></div><div class="track"><i class="bar pre" data-s="2015" data-e="2020"></i></div></div>
+        <div class="row"><div class="name" data-i18n="path.r3">Software engineering<small>IoT, e-commerce, fintech, digital health</small></div><div class="track thick"><i class="bar" data-s="2019" data-e="2026.95"></i></div></div>
 
-        <p class="group">In production since</p>
+        <p class="group" data-i18n="path.g2">In production since</p>
         <div class="row"><div class="name">Node.js, TypeScript, Jest</div><div class="track"><i class="bar" data-s="2020" data-e="2026.95"></i></div></div>
         <div class="row"><div class="name">NestJS, React / Next.js, AWS</div><div class="track"><i class="bar" data-s="2021.92" data-e="2026.95"></i></div></div>
         <div class="row"><div class="name">LLMs (Claude)</div><div class="track"><i class="bar ai" data-s="2025" data-e="2026.95"></i></div></div>
-        <p class="axis-note">Years before 2020 are shown compressed.</p>
+        <p class="axis-note" data-i18n="path.note">Years before 2020 are shown compressed.</p>
       </div>
     </div>
   </section>
 
   <section id="skills" class="skills">
     <div class="wrap">
-      <div class="sec-head"><h2>Technical skills</h2><p></p></div>
-      <div class="skill"><h3>AI &amp; LLM Engineering</h3><p>Claude API (Messages, tool use, structured outputs, streaming, prompt caching), AI agents and agentic workflows, Model Context Protocol (MCP), RAG (embeddings, chunking, vector search with pgvector), prompt engineering, LLM evaluation and guardrails, Claude Code</p></div>
-      <div class="skill"><h3>Languages</h3><p>TypeScript, JavaScript (ES2022+), SQL</p></div>
-      <div class="skill"><h3>Backend</h3><p>Node.js, NestJS, Express, REST, GraphQL, microservices, event-driven architecture, WebSockets</p></div>
-      <div class="skill"><h3>Frontend</h3><p>React, Next.js, React Native, Ionic, Tailwind CSS</p></div>
-      <div class="skill"><h3>Data</h3><p>PostgreSQL, MySQL, MongoDB, Oracle; Prisma, TypeORM, Sequelize</p></div>
-      <div class="skill"><h3>Cloud &amp; DevOps</h3><p>AWS (Lambda, SQS, SNS, S3, EKS), Vercel, Serverless, Docker, CI/CD (Jenkins, GitHub Actions), observability</p></div>
-      <div class="skill"><h3>Testing &amp; quality</h3><p>Jest (unit, integration and E2E testing), code review, Agile / Scrum, async remote collaboration, mentoring</p></div>
+      <div class="sec-head"><h2 data-i18n="sk.h">Technical skills</h2><p></p></div>
+      <div class="skill"><h3 data-i18n="sk1.h">AI &amp; LLM Engineering</h3><p data-i18n="sk1.p">Claude API (Messages, tool use, structured outputs, streaming, prompt caching), AI agents and agentic workflows, Model Context Protocol (MCP), RAG (embeddings, chunking, vector search with pgvector), prompt engineering, LLM evaluation and guardrails, Claude Code</p></div>
+      <div class="skill"><h3 data-i18n="sk2.h">Languages</h3><p data-i18n="sk2.p">TypeScript, JavaScript (ES2022+), SQL</p></div>
+      <div class="skill"><h3 data-i18n="sk3.h">Backend</h3><p data-i18n="sk3.p">Node.js, NestJS, Express, REST, GraphQL, microservices, event-driven architecture, WebSockets</p></div>
+      <div class="skill"><h3 data-i18n="sk4.h">Frontend</h3><p data-i18n="sk4.p">React, Next.js, React Native, Ionic, Tailwind CSS</p></div>
+      <div class="skill"><h3 data-i18n="sk5.h">Data</h3><p data-i18n="sk5.p">PostgreSQL, MySQL, MongoDB, Oracle; Prisma, TypeORM, Sequelize</p></div>
+      <div class="skill"><h3 data-i18n="sk6.h">Cloud &amp; DevOps</h3><p data-i18n="sk6.p">AWS (Lambda, SQS, SNS, S3, EKS), Vercel, Serverless, Docker, CI/CD (Jenkins, GitHub Actions), observability</p></div>
+      <div class="skill"><h3 data-i18n="sk7.h">Testing &amp; quality</h3><p data-i18n="sk7.p">Jest (unit, integration and E2E testing), code review, Agile / Scrum, async remote collaboration, mentoring</p></div>
 
       <div class="edu">
         <div></div>
-        <div><h3>Electronic Engineering</h3><p>National University of Mar del Plata (UNMdP), Faculty of Engineering</p></div>
-        <div><h3>Languages</h3><p>Spanish (native), English (C1/C2, full professional proficiency)</p></div>
+        <div><h3 data-i18n="edu.h">Electronic Engineering</h3><p data-i18n="edu.p">National University of Mar del Plata (UNMdP), Faculty of Engineering</p></div>
+        <div><h3 data-i18n="lang.h">Languages</h3><p data-i18n="lang.p">Spanish (native), English (C1/C2, full professional proficiency)</p></div>
       </div>
     </div>
   </section>
 
   <section id="contact" class="contact">
     <div class="wrap">
-      <p>Remote (LATAM / US / EU)</p>
+      <p data-i18n="contact.p">Remote (LATAM / US / EU)</p>
       <a class="mail" href="mailto:cingolanifede@gmail.com">cingolanifede@gmail.com</a>
       <div class="links">
         <a href="https://www.linkedin.com/in/cingolani-federico/" target="_blank" rel="noopener">
@@ -341,12 +355,12 @@
   // Sticky "current job" panel
   const now = document.querySelector('.now');
   const jobs = [...document.querySelectorAll('.job')];
-  const panels = jobs.map(j => {
-    const d = document.createElement('div');
-    d.innerHTML = `<p class="co">${j.dataset.co}</p><p class="meta">${j.dataset.role}<br>${j.dataset.when}</p><span class="sector">${j.dataset.sector}</span>`;
-    now.appendChild(d);
-    return d;
+  const panels = jobs.map(() => now.appendChild(document.createElement('div')));
+  const renderPanels = lang => jobs.forEach((j, i) => {
+    const d = j.dataset, pick = k => (lang === 'es' && d[k + 'Es']) || d[k];
+    panels[i].innerHTML = `<p class="co">${pick('co')}</p><p class="meta">${pick('role')}<br>${pick('when')}</p><span class="sector">${pick('sector')}</span>`;
   });
+  renderPanels('en');
   const setActive = idx => {
     jobs.forEach((j, i) => j.classList.toggle('on', i === idx));
     panels.forEach((p, i) => p.classList.toggle('on', i === idx));
@@ -400,6 +414,93 @@
     });
   }, { rootMargin: '-50% 0px -50% 0px' });
   document.querySelectorAll('section[id]').forEach(s => navIO.observe(s));
+  // Language: EN is the markup, ES lives here. Choice persists; ?lang=es|en overrides.
+  const ES = {
+    'nav.exp': 'Experiencia', 'nav.path': 'Trayectoria', 'nav.skills': 'Habilidades', 'nav.contact': 'Contacto',
+    'nav.cv': 'Descargar CV',
+    'hero.where': 'Mar del Plata, Argentina. Remoto (LATAM / US / EU).',
+    'hero.role': 'Senior Full Stack Engineer, aplicaciones con IA',
+    'sum.h': 'Perfil',
+    'sum.p1': 'Senior Full Stack Engineer con más de 10 años en ingeniería, incluidos más de 8 años diseñando, construyendo y operando plataformas web en producción para fintech, salud digital, e-commerce e IoT. Experiencia profunda en Node.js, NestJS y TypeScript en el backend, React y Next.js en el frontend, y arquitecturas cloud-native orientadas a eventos en AWS.',
+    'sum.p2': 'Claude Certified Developer, especializado en llevar capacidades de LLM a producción: workflows agénticos con tool use, retrieval-augmented generation (RAG), integraciones con Model Context Protocol (MCP) y control de calidad basado en evaluaciones. Responsable de todo el ciclo de entrega, desde el discovery técnico y la arquitectura hasta CI/CD, DevOps y soporte en producción, en equipos ágiles totalmente distribuidos. Ingeniero Electrónico, con mirada de sistemas e inglés C1/C2.',
+    'sum.cert': 'Claude Certified Developer, Foundations. Anthropic, sep 2026. <a href="https://www.credly.com/badges/25d86321-6024-4c5d-bb5a-e267b3361462">Ver credencial</a>',
+    'exp.h': 'Experiencia',
+    'job1.h': 'AI Engineer &amp; Senior Full Stack (Freelance), Independiente',
+    'job1.ul': `<li>Entrego productos de punta a punta para clientes internacionales: servicios en NestJS / TypeScript, frontends en React / Next.js desplegados en Vercel e infraestructura en AWS, desde el discovery técnico hasta el soporte en producción.</li>
+      <li>Construyo funcionalidades basadas en LLM con la API de Claude para clientes como <a href="https://www.patagonian.com">Patagonian</a>, una consultora tecnológica especializada en IA agéntica y software a medida: agentes con tool calling, RAG sobre documentos del cliente y pipelines de salidas estructuradas, con sets de evaluación para medir la calidad antes de cada release.</li>
+      <li>Asesoro a clientes en arquitectura, performance y costos de cloud; introduzco CI/CD y testing automatizado con Jest en proyectos que no los tenían.</li>`,
+    'job2.h': 'Senior Full Stack Engineer (Freelance), <a href="https://www.aevahealth.com">AEVA Health</a>',
+    'job2.ul': `<li>Responsable del stack completo de punta a punta: backend en NestJS / TypeScript, frontend en React desplegado en Vercel, pipelines de CI/CD y DevOps.</li>
+      <li>Diseñé y construí el pipeline de retrieval-augmented generation (RAG) detrás del chat de salud con IA de la plataforma: ingesta de contenido médico, embeddings y búsqueda vectorial, respuestas fundamentadas con citas a las fuentes y guardrails para mantener las respuestas dentro del alcance clínico.</li>
+      <li>Construí APIs REST y GraphQL compatibles con HIPAA que manejan información de salud protegida (PHI): cifrado en tránsito y en reposo, control de acceso basado en roles, registros de auditoría y minimización de PHI en los prompts del LLM.</li>
+      <li>Escribí tests unitarios y de integración con Jest y los corrí en el pipeline de CI/CD como condición para cada release.</li>
+      <li>Impulsé decisiones de arquitectura y mejoras de la plataforma junto a producto y diseño, en un equipo ágil totalmente distribuido.</li>`,
+    'job3.h': 'Full Stack Engineer, <a href="https://xepelin.com">Xepelin</a>',
+    'job3.ul': `<li>Entregué funcionalidades full stack con Node.js y React para una plataforma financiera B2B en la nube.</li>
+      <li>Construí servicios de backend y APIs RESTful consumidas por aplicaciones web de clientes, cubiertas con tests unitarios y de integración en Jest.</li>
+      <li>Implementé pipelines de CI/CD con Docker y Jenkins, mejorando la calidad del código, la mantenibilidad y la performance en ejecución.</li>`,
+    'job4.h': 'Senior Full Stack Engineer, <a href="https://ayi.group">AYI Group</a>',
+    'job4.ul': `<li>Diseñé y entregué soluciones para varias empresas cliente, desde los requerimientos hasta producción.</li>
+      <li>Diseñé microservicios orientados a eventos en AWS (Lambda, SQS, SNS, S3) con NestJS y Express.</li>
+      <li>Construí aplicaciones web en React y paneles de administración internos; automaticé CI/CD con suites de tests en Jest para mejorar la confiabilidad y la velocidad de release.</li>
+      <li>Participé activamente en la toma de decisiones técnicas y en revisiones de arquitectura.</li>`,
+    'job5.h': 'Backend Engineer (Contrato), Coderhouse',
+    'job5.ul': `<li>Construí APIs REST y microservicios integrados con AWS (Lambda, SQS, SNS, S3) con Node.js y NestJS; estabilicé sistemas legacy corrigiendo bugs críticos y cuellos de botella de performance, y sumé tests de regresión con Jest.</li>`,
+    'job6.h': 'Experiencia anterior',
+    'job6.ul': `<li><strong>Senior Full Stack Engineer, Pandodev</strong> (dic 2021 a mar 2023): microservicios en NestJS y APIs REST, aplicaciones web en Next.js / React sobre AWS, testeadas con Jest.</li>
+      <li><strong>Backend Engineer, Outside The Cube</strong> (mar 2020 a dic 2021): APIs de e-commerce en Node.js / Express con pagos de Stripe sobre MySQL y MongoDB, testeadas con Jest.</li>
+      <li><strong>Full Stack Developer (Freelance), Homein Think Smart</strong> (2020): domótica IoT con APIs REST, telemetría MQTT y apps móviles en Ionic; tests con Jest para la capa de API.</li>`,
+    'path.h': 'Trayectoria',
+    'path.p': 'Más de 10 años en ingeniería: automatización industrial, ingeniería de campo en oil &amp; gas y software en producción desde 2019. El stack de abajo está en producción desde que lo adopté.',
+    'path.g1': 'Carrera', 'path.g2': 'En producción desde',
+    'path.r1': 'Automatización industrial<small>PLC / SCADA, FG Ingeniería</small>',
+    'path.r2': 'Ingeniería de campo<small>Oil &amp; gas, Halliburton</small>',
+    'path.r3': 'Ingeniería de software<small>IoT, e-commerce, fintech, salud digital</small>',
+    'path.note': 'Los años previos a 2020 se muestran comprimidos.',
+    'sk.h': 'Habilidades técnicas',
+    'sk1.h': 'IA e ingeniería de LLM',
+    'sk1.p': 'Claude API (Messages, tool use, salidas estructuradas, streaming, prompt caching), agentes de IA y workflows agénticos, Model Context Protocol (MCP), RAG (embeddings, chunking, búsqueda vectorial con pgvector), prompt engineering, evaluación de LLM y guardrails, Claude Code',
+    'sk2.h': 'Lenguajes',
+    'sk3.p': 'Node.js, NestJS, Express, REST, GraphQL, microservicios, arquitectura orientada a eventos, WebSockets',
+    'sk5.h': 'Datos',
+    'sk6.h': 'Cloud y DevOps',
+    'sk6.p': 'AWS (Lambda, SQS, SNS, S3, EKS), Vercel, Serverless, Docker, CI/CD (Jenkins, GitHub Actions), observabilidad',
+    'sk7.h': 'Testing y calidad',
+    'sk7.p': 'Jest (tests unitarios, de integración y E2E), code review, Agile / Scrum, colaboración remota asincrónica, mentoreo',
+    'edu.h': 'Ingeniería Electrónica', 'edu.p': 'Universidad Nacional de Mar del Plata (UNMdP), Facultad de Ingeniería',
+    'lang.h': 'Idiomas', 'lang.p': 'Español (nativo), inglés (C1/C2, dominio profesional completo)',
+    'contact.p': 'Remoto (LATAM / US / EU)'
+  };
+  const ATTRS = [
+    ['meta[name="description"]', 'content', 'Senior Full Stack Engineer que construye aplicaciones con IA usando Node.js, TypeScript, React y Claude.'],
+    ['#portrait', 'alt', 'Retrato de Federico Cingolani'],
+    ['#gantt', 'aria-label', 'Etapas de carrera desde 2013 hasta hoy: automatización industrial de 2013 a 2015, ingeniería de campo de 2015 a 2020, ingeniería de software desde 2019 hasta hoy. Stack en producción: Node.js, TypeScript y Jest desde 2020; NestJS, React, Next.js y AWS desde fines de 2021; LLMs con Claude desde 2025.']
+  ];
+  const textEls = [...document.querySelectorAll('[data-i18n]')];
+  const EN = Object.fromEntries(textEls.map(el => [el.dataset.i18n, el.innerHTML]));
+  const EN_ATTRS = ATTRS.map(([sel, attr]) => document.querySelector(sel).getAttribute(attr));
+  const langBtns = [...document.querySelectorAll('.lang button')];
+  const main = document.querySelector('main');
+
+  const applyLang = lang => {
+    document.documentElement.lang = lang;
+    textEls.forEach(el => { el.innerHTML = (lang === 'es' && ES[el.dataset.i18n]) || EN[el.dataset.i18n]; });
+    ATTRS.forEach(([sel, attr, es], i) => document.querySelector(sel).setAttribute(attr, lang === 'es' ? es : EN_ATTRS[i]));
+    renderPanels(lang);
+    langBtns.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
+  };
+  const stored = (() => { try { return localStorage.getItem('lang'); } catch { return null; } })();
+  const fromUrl = new URLSearchParams(location.search).get('lang');
+  const initial = ['es', 'en'].find(l => l === fromUrl) || stored || (navigator.language.startsWith('es') ? 'es' : 'en');
+  if (initial !== 'en') applyLang(initial);
+
+  langBtns.forEach(b => b.addEventListener('click', () => {
+    const lang = b.dataset.lang;
+    if (document.documentElement.lang === lang) return;
+    try { localStorage.setItem('lang', lang); } catch {}
+    main.classList.add('swap');
+    setTimeout(() => { applyLang(lang); main.classList.remove('swap'); }, 180);
+  }));
 </script>
 </body>
 </html>
